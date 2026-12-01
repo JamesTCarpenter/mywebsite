@@ -1,56 +1,58 @@
-import { ThemeProvider } from "styled-components";
-import { useState, useEffect } from "react";
-import { darkTheme, lightTheme } from './utils/Themes.js'
-import Navbar from "./components/Navbar";
-import './App.css';
-import { BrowserRouter as Router } from 'react-router-dom';
-import HeroSection from "./components/HeroSection";
-import About from "./components/About";
-import Skills from "./components/Skills";
-import Projects from "./components/Projects";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
-import Experience from "./components/Experience";
-import Education from "./components/Education";
-import ProjectDetails from "./components/ProjectDetails";
-import styled from "styled-components";
+import { useEffect, useState } from 'react';
+import { ThemeProvider } from 'styled-components';
+import { darkTheme, lightTheme } from './utils/Themes';
+import GlobalStyle from './styles/GlobalStyle';
+import Navbar from './components/Navbar';
+import HeroSection from './components/HeroSection';
+import SelectedWork from './components/SelectedWork';
+import Projects from './components/Projects';
+import Experience from './components/Experience';
+import Skills from './components/Skills';
+import Education from './components/Education';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
+import ProjectDetails from './components/ProjectDetails';
 
-const Body = styled.div`
-  background-color: ${({ theme }) => theme.black};
-  width: 100%;
-  overflow-x: hidden;
-`
+const STORAGE_KEY = 'jc-theme';
 
-const Wrapper = styled.div`
-  background: ${({ theme }) => theme.black};
-  width: 100%;
-  clip-path: polygon(0 0, 100% 0, 100% 100%,30% 98%, 0 100%);
-`
+const getInitialMode = () => {
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (saved === 'light' || saved === 'dark') return saved;
+  } catch (e) { /* storage unavailable */ }
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) return 'light';
+  return 'dark';
+};
+
 function App() {
-  const [darkMode, setDarkMode] = useState(true);
+  const [mode, setMode] = useState(getInitialMode);
   const [openModal, setOpenModal] = useState({ state: false, project: null });
-  console.log(openModal)
+
+  useEffect(() => {
+    try { window.localStorage.setItem(STORAGE_KEY, mode); } catch (e) { /* storage unavailable */ }
+    document.documentElement.style.colorScheme = mode;
+  }, [mode]);
+
+  const toggleMode = () => setMode((m) => (m === 'dark' ? 'light' : 'dark'));
+  const openProject = (project) => setOpenModal({ state: true, project });
+
   return (
-    <ThemeProvider theme={darkMode ? darkTheme : lightTheme}>
-      <Router >
-        <Navbar />
-        <Body>
-          <HeroSection />
-          <Wrapper>
-            <Skills />
-            <Experience />
-          </Wrapper>
-          <Projects openModal={openModal} setOpenModal={setOpenModal} />
-          <Wrapper>
-            <Education />
-            <Contact />
-          </Wrapper>
-          <Footer />
-          {openModal.state &&
-            <ProjectDetails openModal={openModal} setOpenModal={setOpenModal} />
-          }
-        </Body>
-      </Router>
+    <ThemeProvider theme={mode === 'dark' ? darkTheme : lightTheme}>
+      <GlobalStyle />
+      <Navbar mode={mode} onToggleMode={toggleMode} />
+      <main>
+        <HeroSection />
+        <SelectedWork onOpen={openProject} />
+        <Projects onOpen={openProject} />
+        <Experience />
+        <Skills />
+        <Education />
+        <Contact />
+      </main>
+      <Footer />
+      {openModal.state && (
+        <ProjectDetails openModal={openModal} setOpenModal={setOpenModal} />
+      )}
     </ThemeProvider>
   );
 }

@@ -1,145 +1,87 @@
-import React from 'react'
-import styled from 'styled-components'
+import React from 'react';
+import styled from 'styled-components';
+import { yearRange } from '../Projects/utils';
 
+const Card = styled.button`
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  width: 100%;
+  padding: 0;
+  border: 1px solid ${({ theme }) => theme.border};
+  border-radius: ${({ theme }) => theme.radius};
+  background: ${({ theme }) => theme.surface};
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.25s ease, transform 0.4s ${({ theme }) => theme.ease};
+  &:hover {
+    border-color: ${({ theme }) => theme.borderStrong};
+    transform: translateY(-3px);
+  }
+  &:hover img { transform: scale(1.04); }
+`;
 
-const Button = styled.button`
-    display: none;
+const Thumb = styled.div`
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  background: ${({ theme }) => theme.surface2};
+  border-bottom: 1px solid ${({ theme }) => theme.border};
+  img {
     width: 100%;
-    padding: 10px;
-    background-color: ${({ theme }) => theme.white};
-    color: ${({ theme }) => theme.text_black};
-    font-size: 14px;
-    font-weight: 700;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: all 0.8s ease-in-out;
-`
-const Card = styled.div`
-    width: 330px;
-    height: 490px;
-    background-color: ${({ theme }) => theme.black};
-    cursor: pointer;
-    border-radius: 10px;
-    border: 2px solid ${({ theme }) => theme.green};
-    overflow: hidden;
-    padding: 26px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    transition: all 0.5s ease-in-out;
-    &:hover {
-        transform: translateY(-10px);
-    }
-    &:hover ${Button} {
-        display: block;
-    }
-`
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.7s ${({ theme }) => theme.ease};
+  }
+`;
 
-const Image = styled.img`
-    width: 100%;
-    height: auto;
-    background-color: ${({ theme }) => theme.white};
-    border-radius: 10px;
-`
+const Body = styled.div`
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+`;
 
-const Tags = styled.div`
-    width: 100%;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 4px;
-`
+const Top = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+`;
 
-const Tag = styled.span`
-    font-size: 12px;
-    font-weight: 400;
-    color: ${({ theme }) => theme.green};
-    background-color: ${({ theme }) => theme.green + 20};
-    padding: 2px 8px;
-    border-radius: 10px;
-`
+const Title = styled.h3`
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+`;
 
-const Details = styled.div`
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 0px;
-    padding: 0px 2px;
-`
-const Title = styled.div`
-    font-size: 20px;
-    font-weight: 600;
-    color: ${({ theme }) => theme.white};
-    overflow: hidden;
-    display: -webkit-box;
-    max-width: 100%;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    text-overflow: ellipsis;
-`
+const Year = styled.span`
+  font-family: ${({ theme }) => theme.fontMono};
+  font-size: 12px;
+  color: ${({ theme }) => theme.subtle};
+  white-space: nowrap;
+`;
 
-const Date = styled.div`
-    font-size: 12px;
-    margin-left: 2px;
-    font-weight: 400;
-    color: ${({ theme }) => theme.white};
-    @media only screen and (max-width: 768px){
-        font-size: 10px;
-    }
-`
+const Stack = styled.p`
+  font-size: 13px;
+  color: ${({ theme }) => theme.muted};
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+`;
 
+const ProjectCard = ({ project, onOpen }) => (
+  <Card type="button" onClick={() => onOpen(project)} aria-label={`Open details for ${project.title}`}>
+    <Thumb>{project.image && <img src={project.image} alt="" loading="lazy" />}</Thumb>
+    <Body>
+      <Top>
+        <Title>{project.title}</Title>
+        <Year>{yearRange(project.date)}</Year>
+      </Top>
+      {project.tags?.length > 0 && <Stack>{project.tags.slice(0, 4).join(' · ')}</Stack>}
+    </Body>
+  </Card>
+);
 
-const Description = styled.div`
-    font-weight: 400;
-    color: ${({ theme }) => theme.white};
-    overflow: hidden;
-    margin-top: 8px;
-    display: -webkit-box;
-    max-width: 100%;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    text-overflow: ellipsis;
-`
-
-const Members = styled.div`
-    display: flex;
-    align-items: center;
-    padding-left: 10px;
-`
-const Avatar = styled.img`
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    margin-left: -10px;
-    background-color: ${({ theme }) => theme.white};
-    border: 3px solid ${({ theme }) => theme.card};
-`
-
-const ProjectCards = ({project,setOpenModal}) => {
-    return (
-        <Card onClick={() => setOpenModal({state: true, project: project})}>
-            <Image src={project.image}/>
-            <Tags>
-                {project.tags?.map((tag, index) => (
-                <Tag>{tag}</Tag>
-                ))}
-            </Tags>
-            <Details>
-                <Title>{project.title}</Title>
-                <Date>{project.date}</Date>
-                <Description>{project.description}</Description>
-            </Details>
-            <Members>
-                {project.member?.map((member) => (
-                    <Avatar src={member.img}/>
-                ))}
-            </Members>
-            {/* <Button>View Project</Button> */}
-        </Card>
-    )
-}
-
-export default ProjectCards
+export default ProjectCard;

@@ -1,106 +1,116 @@
-
-import React from 'react'
-import styled from 'styled-components'
-import Timeline from '@mui/lab/Timeline';
-import TimelineItem from '@mui/lab/TimelineItem';
-import TimelineSeparator from '@mui/lab/TimelineSeparator';
-import TimelineConnector from '@mui/lab/TimelineConnector';
-import TimelineContent from '@mui/lab/TimelineContent';
-import TimelineDot from '@mui/lab/TimelineDot';
-import ExperienceCard from '../Cards/ExperienceCard';
+import React from 'react';
+import styled from 'styled-components';
 import { experiences } from '../../data/constants';
+import { Section, Inner, SectionHeader, Reveal, Tags, Tag } from '../ui/Section';
 
-const Container = styled.div`
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    position: relative;
-    z-index: 1;
-    align-items: center;
-    padding: 40px 0px 80px 0px;
-    @media (max-width: 960px) {
-        padding: 0px;
-    }
+const List = styled.ol`
+  list-style: none;
+  border-top: 1px solid ${({ theme }) => theme.border};
 `;
 
-const Wrapper = styled.div`
-    position: relative;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-direction: column;
-    width: 100%;
-    max-width: 1350px;
-    padding: 80px 0;
+const Item = styled.li`
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 40px;
+  padding: 40px 0;
+  border-bottom: 1px solid ${({ theme }) => theme.border};
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
     gap: 12px;
-    @media (max-width: 960px) {
-        flex-direction: column;
-    }
-`;
-
-const Title = styled.div`
-font-size: 42px;
-text-align: center;
-font-weight: 600;
-margin-top: 20px;
-  color: ${({ theme }) => theme.white};
-  @media (max-width: 768px) {
-      margin-top: 12px;
-      font-size: 32px;
+    padding: 32px 0;
   }
 `;
 
-const Desc = styled.div`
-    font-size: 18px;
-    text-align: center;
-    max-width: 600px;
-    color: ${({ theme }) => theme.white};
-    @media (max-width: 768px) {
-        margin-top: 12px;
-        font-size: 16px;
-    }
+const When = styled.div`
+  font-family: ${({ theme }) => theme.fontMono};
+  font-size: 13px;
+  color: ${({ theme }) => theme.subtle};
+  padding-top: 6px;
 `;
 
-const TimelineSection = styled.div`
-    width: 100%;
-    max-width: 1000px;
-    margin-top: 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
+const Head = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
 `;
 
+const Logo = styled.img`
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid ${({ theme }) => theme.border};
+  padding: 4px;
+  flex-shrink: 0;
+`;
 
+const Role = styled.h3`
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+`;
 
-const index = () => {
-    return (
-        <Container id="experience">
-            <Wrapper>
-                <Title>Experience</Title>
-                <Desc>
-                    My work experience as a software engineer and working on different companies and projects.
-                </Desc>
-                <TimelineSection>
-                    <Timeline>
-                        {experiences.map((experience,index) => (
-                            <TimelineItem>
-                                <TimelineSeparator>
-                                    <TimelineDot variant="outlined" style={{ border: ' 2px solid #07d307' }} />
-                                    {index !== experiences.length - 1 && <TimelineConnector style={{ background: '#07d307' }} />}
-                                </TimelineSeparator>
-                                <TimelineContent sx={{ py: '12px', px: 2 }}>
-                                    <ExperienceCard experience={experience}/>
-                                </TimelineContent>
-                            </TimelineItem>
-                        ))}
-                    </Timeline>
+const Company = styled.p`
+  font-size: 15px;
+  color: ${({ theme }) => theme.muted};
+`;
 
-                </TimelineSection>
-            </Wrapper>
-        </Container>
-    )
-}
+const Desc = styled.p`
+  color: ${({ theme }) => theme.muted};
+  max-width: 68ch;
+  margin-bottom: 20px;
+`;
 
-export default index
+const Current = styled.span`
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: ${({ theme }) => theme.accent};
+  background: ${({ theme }) => theme.accentSoft};
+  margin-left: 8px;
+  vertical-align: middle;
+`;
+
+const Experience = () => (
+  <Section id="experience">
+    <Inner>
+      <SectionHeader
+        index="03"
+        label="Experience"
+        title="Where I've worked"
+        desc="From enterprise Salesforce work to leading front-end on a growing HR platform, with a computer science degree completed alongside full-time work."
+      />
+      <List>
+        {experiences.map((e) => (
+          <Reveal as="li" key={e.id}>
+            <Item as="div">
+              <When>{e.date.replace(/\s+-\s+/, ' — ').replace(/\s{2,}/g, ' ')}</When>
+              <div>
+                <Head>
+                  {e.img && <Logo src={e.img} alt="" loading="lazy" />}
+                  <div>
+                    <Role>
+                      {e.role}
+                      {/present/i.test(e.date) && <Current>Current</Current>}
+                    </Role>
+                    <Company>{e.company}</Company>
+                  </div>
+                </Head>
+                <Desc>{e.desc}</Desc>
+                {e.skills?.length > 0 && (
+                  <Tags>{e.skills.map((s) => <Tag key={s}>{s}</Tag>)}</Tags>
+                )}
+              </div>
+            </Item>
+          </Reveal>
+        ))}
+      </List>
+    </Inner>
+  </Section>
+);
+
+export default Experience;

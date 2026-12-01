@@ -1,236 +1,124 @@
-import { CloseRounded, GitHub, LinkedIn } from '@mui/icons-material';
+import React from 'react';
+import styled from 'styled-components';
 import { Modal } from '@mui/material';
-import React from 'react'
-import styled from 'styled-components'
+import { Tags, Tag, Eyebrow, PrimaryButton, ArrowUpRight } from '../ui/Section';
+import { hostname } from '../Projects/utils';
 
-const Container = styled.div`
-width: 100%;
-height: 100%;
-position: absolute;
-top: 0;
-left: 0;
-background-color: #000000a7;
-display: flex;
-align-items: top;
-justify-content: center;
-overflow-y: scroll;
-transition: all 0.5s ease;
+const Scroller = styled.div`
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 48px 16px;
+  outline: none;
+  @media (max-width: 640px) { padding: 16px 12px; }
 `;
 
-const Wrapper = styled.div`
-max-width: 800px;
-width: 100%;
-border-radius: 16px;
-margin: 50px 12px;
-height: min-content;
-background-color: ${({ theme }) => theme.black};
-color: ${({ theme }) => theme.white};
-padding: 20px;
-display: flex;
-flex-direction: column;
-position: relative;
+const Panel = styled.div`
+  position: relative;
+  width: 100%;
+  max-width: 880px;
+  background: ${({ theme }) => theme.bg};
+  color: ${({ theme }) => theme.text};
+  border: 1px solid ${({ theme }) => theme.border};
+  border-radius: ${({ theme }) => theme.radiusLg};
+  overflow: hidden;
+  font-family: ${({ theme }) => theme.fontSans};
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.35);
 `;
 
-const Title = styled.div`
-  font-size: 28px;
-  font-weight: 600;
-  color: ${({ theme }) => theme.white};
-  margin: 8px 6px 0px 6px;
-  @media only screen and (max-width: 600px) {
-      font-size: 24px;
-      margin: 6px 6px 0px 6px;
-  }
+const Close = styled.button`
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid ${({ theme }) => theme.border};
+  background: ${({ theme }) => theme.navBg};
+  backdrop-filter: blur(8px);
+  color: ${({ theme }) => theme.text};
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 `;
 
-const Date = styled.div`
-    font-size: 16px;
-    margin: 2px 6px;
-    font-weight: 400;
-    color: ${({ theme }) => theme.white};
-    @media only screen and (max-width: 768px){
-        font-size: 12px;
-    }
-`
-
-
-
-const Desc = styled.div`
-    font-size: 16px;
-    font-weight: 400;
-    color: ${({ theme }) => theme.white};
-    margin: 8px 6px;
-    @media only screen and (max-width: 600px) {
-        font-size: 14px;
-        margin: 6px 6px;
-    }
+const Hero = styled.div`
+  background: ${({ theme }) => theme.surface2};
+  border-bottom: 1px solid ${({ theme }) => theme.border};
+  img { width: 100%; height: auto; }
 `;
 
-const Image = styled.img`
-    width: 100%;
-    object-fit: cover;
-    border-radius: 12px;
-    margin-top: 30px;
+const Content = styled.div`
+  padding: 36px 40px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  @media (max-width: 640px) { padding: 24px 20px 28px; }
 `;
 
-const Label = styled.div`
-    font-size: 20px;
-    font-weight: 600;
-    color: ${({ theme }) => theme.white};
-    margin: 8px 6px;
-    @media only screen and (max-width: 600px) {
-        font-size: 16px;
-        margin: 8px 6px;
-    }
+const Title = styled.h2`
+  font-family: ${({ theme }) => theme.fontDisplay};
+  font-weight: 400;
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  margin-top: 8px;
 `;
 
-const Tags = styled.div`
-    display: flex;
-    flex-wrap: wrap;
-    margin: 8px 0px;
-    @media only screen and (max-width: 600px) {
-        margin: 4px 0px;
-    }
+const Desc = styled.p`
+  color: ${({ theme }) => theme.muted};
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 64ch;
 `;
 
-const Tag = styled.div`
-    font-size: 14px;
-    font-weight: 400;
-    color: ${({ theme }) => theme.green};
-    margin: 4px;
-    padding: 4px 8px;
-    border-radius: 8px;
-    background-color: ${({ theme }) => theme.green + 20};
-    @media only screen and (max-width: 600px) {
-        font-size: 12px;
-    }
-`;
+const ProjectDetails = ({ openModal, setOpenModal }) => {
+  const project = openModal?.project;
+  const close = () => setOpenModal({ state: false, project: null });
+  if (!project) return null;
+  const site = hostname(project.github);
 
-const Members = styled.div`
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin: 12px 6px;
-    @media only screen and (max-width: 600px) {
-        margin: 4px 6px;
-    }
-`;
+  return (
+    <Modal
+      open
+      onClose={close}
+      aria-labelledby="project-title"
+      slotProps={{ backdrop: { sx: { backgroundColor: 'rgba(5,5,6,0.7)', backdropFilter: 'blur(6px)' } } }}
+    >
+      <Scroller onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
+        <Panel role="document">
+          <Close type="button" onClick={close} aria-label="Close project details">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </Close>
+          {project.image && <Hero><img src={project.image} alt={`${project.title} screenshot`} /></Hero>}
+          <Content>
+            <div>
+              <Eyebrow>{project.date}</Eyebrow>
+              <Title id="project-title">{project.title}</Title>
+            </div>
+            <Desc>{project.description}</Desc>
+            {project.tags?.length > 0 && (
+              <Tags>{project.tags.map((t) => <Tag key={t}>{t}</Tag>)}</Tags>
+            )}
+            {site && (
+              <div>
+                <PrimaryButton href={project.github} target="_blank" rel="noreferrer">
+                  Visit {site} <ArrowUpRight />
+                </PrimaryButton>
+              </div>
+            )}
+          </Content>
+        </Panel>
+      </Scroller>
+    </Modal>
+  );
+};
 
-const Member = styled.div`
-    display: flex;
-    align-items: center;
-    gap: 12px;
-`;
-
-const MemberImage = styled.img`
-    width: 50px;
-    height: 50px;
-    object-fit: cover;
-    border-radius: 50%;
-    margin-bottom: 4px;
-    @media only screen and (max-width: 600px) {
-        width: 32px;
-        height: 32px;
-    }
-`;
-
-const MemberName = styled.div`
-    font-size: 16px;
-    font-weight: 500;
-    width: 200px;
-    color: ${({ theme }) => theme.white};
-    @media only screen and (max-width: 600px) {
-        font-size: 14px;
-    }
-`;
-
-
-const ButtonGroup = styled.div`
-    display: flex;
-    justify-content: flex-end;
-    margin: 12px 0px;
-    gap: 12px;
-`;
-
-const Button = styled.a`
-    width: 100%;
-    text-align: center;
-    font-size: 16px;
-    font-weight: 600;
-    color: ${({ theme }) => theme.white};
-    padding: 12px 16px;
-    border-radius: 8px;
-    background-color: ${({ theme }) => theme.white};
-    ${({ dull, theme }) => dull && `
-        background-color: ${theme.green};
-        color: ${theme.white};
-        &:hover {
-            background-color: ${({ theme }) => theme.green + 99};
-        }
-    `}
-    cursor: pointer;
-    text-decoration: none;
-    transition: all 0.5s ease;
-    &:hover {
-        background-color: ${({ theme }) => theme.green + 99};
-    }
-    @media only screen and (max-width: 600px) {
-        font-size: 12px;
-    }
-`;
-
-
-const index = ({ openModal, setOpenModal }) => {
-    const project = openModal?.project;
-    return (
-        <Modal open={true} onClose={() => setOpenModal({ state: false, project: null })}>
-            <Container>
-                <Wrapper>
-                    <CloseRounded
-                        style={{
-                            position: "absolute",
-                            top: "10px",
-                            right: "20px",
-                            cursor: "pointer",
-                        }}
-                        onClick={() => setOpenModal({ state: false, project: null })}
-                    />
-                    <Image src={project?.image} />
-                    <Title>{project?.title}</Title>
-                    <Date>{project.date}</Date>
-                    <Tags>
-                        {project?.tags.map((tag) => (
-                            <Tag>{tag}</Tag>
-                        ))}
-                    </Tags>
-                    <Desc>{project?.description}</Desc>
-                    {project.member && (
-                        <>
-                            <Label>Members</Label>
-                            <Members>
-                                {project?.member.map((member) => (
-                                    <Member>
-                                        <MemberImage src={member.img} />
-                                        <MemberName>{member.name}</MemberName>
-                                        <a href={member.github} target="new" style={{textDecoration: 'none', color: 'inherit'}}>
-                                            <GitHub />
-                                        </a>
-                                        <a href={member.linkedin} target="new" style={{textDecoration: 'none', color: 'inherit'}}>
-                                            <LinkedIn />
-                                        </a>
-                                    </Member>
-                                ))}
-                            </Members>
-                        </>
-                    )}
-                    <ButtonGroup>
-                        <Button dull href={project?.github} target='new'>View Project</Button>
-                    </ButtonGroup>
-                </Wrapper>
-            </Container>
-
-        </Modal>
-    )
-}
-
-export default index
+export default ProjectDetails;

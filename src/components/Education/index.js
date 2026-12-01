@@ -1,109 +1,72 @@
+import React from 'react';
+import styled from 'styled-components';
+import { education } from '../../data/constants';
+import { Section, Inner, SectionHeader, Reveal, Eyebrow } from '../ui/Section';
 
-import React from 'react'
-import styled from 'styled-components'
-import Timeline from '@mui/lab/Timeline';
-import TimelineItem from '@mui/lab/TimelineItem';
-import TimelineSeparator from '@mui/lab/TimelineSeparator';
-import TimelineConnector from '@mui/lab/TimelineConnector';
-import TimelineContent from '@mui/lab/TimelineContent';
-import TimelineDot from '@mui/lab/TimelineDot';
-import { education, experiences } from '../../data/constants';
-import EducationCard from '../Cards/EducationCard';
-
-const Container = styled.div`
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    position: relative;
-    z-index: 1;
-    align-items: center;
-    padding: 0px 0px 60px 0px;
-    @media (max-width: 960px) {
-        padding: 0px;
-    }
+const Grid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  @media (max-width: 760px) { grid-template-columns: 1fr; }
 `;
 
-const Wrapper = styled.div`
-    position: relative;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-direction: column;
-    width: 100%;
-    max-width: 1350px;
-    padding: 40px 0px 0px 0px;
-    gap: 12px;
-    @media (max-width: 960px) {
-        flex-direction: column;
-    }
+const Card = styled.article`
+  height: 100%;
+  padding: 28px;
+  border: 1px solid ${({ theme }) => theme.border};
+  border-radius: ${({ theme }) => theme.radius};
+  background: ${({ theme }) => theme.surface};
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 `;
 
-const Title = styled.div`
-font-size: 42px;
-text-align: center;
-font-weight: 600;
-margin-top: 20px;
-  color: ${({ theme }) => theme.white};
-  @media (max-width: 768px) {
-      margin-top: 12px;
-      font-size: 32px;
-  }
+const Degree = styled.h3`
+  font-family: ${({ theme }) => theme.fontDisplay};
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
 `;
 
-const Desc = styled.div`
-    font-size: 18px;
-    text-align: center;
-    max-width: 600px;
-    color: ${({ theme }) => theme.white};
-    @media (max-width: 768px) {
-        margin-top: 12px;
-        font-size: 16px;
-    }
+const School = styled.p`
+  font-weight: 500;
 `;
 
-const TimelineSection = styled.div`
-    width: 100%;
-    max-width: 1000px;
-    margin-top: 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    @media (max-width: 660px) {
-        align-items: center;
-    }
+const Grade = styled.span`
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: ${({ theme }) => theme.accent};
+  background: ${({ theme }) => theme.accentSoft};
 `;
 
+const Desc = styled.p`
+  color: ${({ theme }) => theme.muted};
+  font-size: 15px;
+`;
 
+const Education = () => (
+  <Section id="education">
+    <Inner>
+      <SectionHeader index="05" label="Education" title="Education" />
+      <Grid>
+        {education.map((e, i) => (
+          <Reveal key={e.id} delay={i * 80}>
+            <Card>
+              <Eyebrow>{e.date}</Eyebrow>
+              <Degree>{e.degree}</Degree>
+              <School>{e.school}</School>
+              {e.grade && <Grade>{e.grade}</Grade>}
+              <Desc>{e.desc}</Desc>
+            </Card>
+          </Reveal>
+        ))}
+      </Grid>
+    </Inner>
+  </Section>
+);
 
-const index = () => {
-    return (
-        <Container id="education">
-            <Wrapper>
-                <Title>Education</Title>
-                <Desc>
-                    My education has been a journey of self-discovery and growth. My educational details are as follows.
-                </Desc>
-                <TimelineSection>
-                    <Timeline>
-                        {education.map((education,index) => (
-                            <TimelineItem >
-                                <TimelineContent sx={{ py: '12px', px: 2 }}>
-                                    <EducationCard education={education}/>
-                                </TimelineContent>
-                                <TimelineSeparator>
-                                    <TimelineDot variant="outlined" style={{ border: ' 2px solid #07d307' }} />
-                                    {index !== experiences.length  && <TimelineConnector style={{ background: '#07d307' }} />}
-                                </TimelineSeparator>
-                            </TimelineItem>
-                        ))}
-                    </Timeline>
-
-                </TimelineSection>
-            </Wrapper>
-        </Container>
-    )
-}
-
-export default index
+export default Education;

@@ -1,3 +1,9 @@
+import gameplanImg from '../images/projects/gameplan.webp';
+import benugoImg from '../images/projects/benugo.webp';
+import japanHouseImg from '../images/projects/japanhouse.webp';
+import eventsByBenugoImg from '../images/projects/eventsbybenugo.webp';
+import warmupImg from '../images/projects/warmup.webp';
+
 export const Bio = {
     name: "James Carpenter",
     roles: [
@@ -156,6 +162,14 @@ export const Bio = {
             "https://cdn.worldvectorlogo.com/logos/sourcetree-1.svg",
         },
         {
+          name: "Framer",
+          image: "https://cdn.simpleicons.org/framer",
+        },
+        {
+          name: "Elementor",
+          image: "https://cdn.simpleicons.org/elementor",
+        },
+        {
           name: "MongoDB",
           image:
             "https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original-wordmark.svg",
@@ -261,8 +275,8 @@ export const Bio = {
       img: "https://play-lh.googleusercontent.com/bMI9rDoTUSvEx55z0vGNglcGTzcUrC2vobOXD4ETFuZRGMlGRYpHe0VUCvWxebz-YVrHVD_ocCjrHbvpCDL5=w480-h960-rw",
       role: "Senior Front End Developer",
       company: "Gameplan HR",
-      date: "January 2025  - Present",
-      desc: "Building a modern HR platform from the ground up, leading front-end development, managing a small team, and creating intuitive user experiences. Contributing to growing the platform of over 1,500 paying employees through continuous product development and innovation.",
+      date: "January 2025 - October 2026",
+      desc: "Built a modern HR platform from the ground up, leading front-end development and UI design, managing a small team, and creating intuitive user experiences in Figma and React. Also designed and built the Gameplan marketing site in Framer. The role was client-facing, from pitching to clients to gathering feedback, and helped grow the platform to over 1,500 paying employees through continuous product development and innovation.",
       skills: [
         "React JS",
         "JavaScript",
@@ -274,7 +288,7 @@ export const Bio = {
         "Client Pitching",
         "Web Analytics",
         "Marketing",
-
+        "Framer",
       ],
     },
     {
@@ -283,7 +297,7 @@ export const Bio = {
       role: "Front End Developer",
       company: "Design Culture",
       date: "December 2023 - December 2024",
-      desc: "Worked with a number of clients in the charity and hospitality sector (over 20) at an agency to build websites, create custom templates, redesign and improve modules and perform routine maintenace",
+      desc: "Worked directly with over 20 clients in the charity and hospitality sectors in a client-facing agency role, building websites, creating custom templates, redesigning and improving modules and performing routine maintenance. Had design input on every site, from page layouts and components to interactions and accessibility.",
       skills: [
         "Wordpress",
         "PHP",
@@ -305,7 +319,7 @@ export const Bio = {
       role: "Web Developer",
       company: "Warmup Plc",
       date: "July 2021 - December 2023",
-      desc: "Created new features and designs, as well as managed and maintain multiple country specific websites (over 40), for a global underfloor heating company.",
+      desc: "Designed and built new features, and managed and maintained over 40 country-specific websites for a global underfloor heating company, including page builds in Elementor. Worked client-facing with internal stakeholders and country teams, and had design input across the platform, shaping new page layouts, components and user journeys.",
       skills: [
         "Wordpress",
         "PHP",
@@ -316,6 +330,7 @@ export const Bio = {
         "SEO",
         "Analytics Software",
         "UI/UX",
+        "Elementor",
       ],
     },
     {
@@ -324,7 +339,7 @@ export const Bio = {
       role: "Salesforce Software Developer",
       company: "Cognizant",
       date: "October 2017 - July 2021",
-      desc: "Created new features and resolved support solutions to a number of different users in a client application for a global pharmacutical company.",
+      desc: "Created new features and resolved support issues for users of a client application at a global pharmaceutical company, with input on the design of the interface and new features.",
       skills: [
         "Salesforce",
         "APEX",
@@ -361,23 +376,24 @@ export const Bio = {
     {
       id: 0,
       title: "Gameplan HR App",
-      date: "January 2025 - Present",
+      date: "January 2025 - October 2026",
       description:
-        "Have been creating a HR platform on web and mobile for the startup HR company Gameplan. I have helped build it from the ground up with my technical, design and management efforts to get over 1000+ users on the system",
+        "Created a HR platform on web and mobile for the startup HR company Gameplan. I helped build it from the ground up, leading the UI design in Figma alongside the front-end build and team management, growing it to over 1,000 users. I also designed and built the marketing site in Framer, and worked directly with clients throughout.",
       image:
-        "https://raw.githubusercontent.com/JamesTCarpenter/Images/refs/heads/main/gameplan.png",
+        gameplanImg,
       tags: [
+        "UI Design",
         "React Js",
         "JavaScript",
         "HTML",
-        "CSS",
         "React Native",
+        "Framer",
+        "CSS",
         "SEO",
-        "Management"
-
+        "Management",
       ],
       category: ["featured", "other"],
-      github: "https://demo-gb.gameplanconsulting.co.uk/login",
+      github: "https://www.gameplanconsulting.co.uk/",
     },
     {
       id: 1,
@@ -388,6 +404,7 @@ export const Bio = {
       image:
         "https://raw.githubusercontent.com/JamesTCarpenter/Images/refs/heads/main/musicroom2.png",
       tags: [
+        "UI Design",
         "React Js",
         "MongoDb",
         "Node Js",
@@ -407,6 +424,7 @@ export const Bio = {
       image:
         "https://raw.githubusercontent.com/JamesTCarpenter/Images/main/drc.png",
       tags: [
+        "UI Design",
         "Wordpress",
         "PHP",
         "Twig",
@@ -425,10 +443,11 @@ export const Bio = {
       title: "Japan House Shop",
       date: "June 2024 - December 2024",
       description:
-        "I am currently working on the high end Japanese shop Japan House. We are working on a complete re-work of the site from the ground up, introducing more modern approaches and better performance tools. I have contributed to a number of modules on the new web page templates that will be going love on the site soon.",
+        "I worked on the high-end Japanese shop Japan House as part of a complete rebuild of the site from the ground up, introducing more modern approaches and better performance tooling. I designed and built a number of modules for the new page templates.",
       image:
-        "https://raw.githubusercontent.com/JamesTCarpenter/Images/main/japanhouse.png",
+        japanHouseImg,
       tags: [
+        "UI Design",
         "Wordpress",
         "PHP",
         "Twig",
@@ -451,6 +470,7 @@ export const Bio = {
       image:
         "https://raw.githubusercontent.com/JamesTCarpenter/Images/main/1864.png",
       tags: [
+        "UI Design",
         "Wordpress",
         "PHP",
         "Twig",
@@ -473,6 +493,7 @@ export const Bio = {
       image:
         "https://raw.githubusercontent.com/JamesTCarpenter/Images/main/nhspatient.png",
       tags: [
+        "UI Design",
         "Wordpress",
         "PHP",
         "Twig",
@@ -495,6 +516,7 @@ export const Bio = {
       image:
         "https://raw.githubusercontent.com/JamesTCarpenter/Images/main/twotempleplace.png",
       tags: [
+        "UI Design",
         "Wordpress",
         "PHP",
         "Twig",
@@ -512,10 +534,11 @@ export const Bio = {
       title: "Design Culture",
       date: "January 2024 - December 2024",
       description:
-        "Design Culture is the web dev agency I work for. I have built new templates, implemented new features and modules based off of design files, performed full website audits and done regular monthly maintenance checks, including plugin updates and bug checks.",
+        "Design Culture is the web agency I worked for in a client-facing role. I built new templates, implemented new features and modules from design files, performed full website audits and carried out regular monthly maintenance, including plugin updates and bug checks.",
       image:
         "https://raw.githubusercontent.com/JamesTCarpenter/Images/main/designculture.png",
       tags: [
+        "UI Design",
         "Wordpress",
         "PHP",
         "Twig",
@@ -537,6 +560,7 @@ export const Bio = {
       image:
         "https://raw.githubusercontent.com/JamesTCarpenter/Images/main/transparencyinternational.png",
       tags: [
+        "UI Design",
         "Wordpress",
         "PHP",
         "Twig",
@@ -560,6 +584,7 @@ export const Bio = {
       image:
         "https://raw.githubusercontent.com/JamesTCarpenter/Images/main/apce.png",
       tags: [
+        "UI Design",
         "Wordpress",
         "PHP",
         "Twig",
@@ -583,6 +608,7 @@ export const Bio = {
       image:
         "https://raw.githubusercontent.com/JamesTCarpenter/Images/main/lookahead.png",
       tags: [
+        "UI Design",
         "Wordpress",
         "PHP",
         "SCSS",
@@ -602,6 +628,7 @@ export const Bio = {
       image:
         "https://raw.githubusercontent.com/JamesTCarpenter/Images/main/fulhampalace.png",
       tags: [
+        "UI Design",
         "Wordpress",
         "PHP",
         "Twig",
@@ -623,6 +650,7 @@ export const Bio = {
       image:
         "https://raw.githubusercontent.com/JamesTCarpenter/Images/main/rambertschool.png",
       tags: [
+        "UI Design",
         "Wordpress",
         "PHP",
         "SCSS",
@@ -642,6 +670,7 @@ export const Bio = {
       image:
         "https://raw.githubusercontent.com/JamesTCarpenter/Images/main/lordcrewe.png",
       tags: [
+        "UI Design",
         "Wordpress",
         "PHP",
         "Twig",
@@ -665,6 +694,7 @@ export const Bio = {
       image:
         "https://raw.githubusercontent.com/JamesTCarpenter/Images/main/fairtrials.png",
       tags: [
+        "UI Design",
         "Wordpress",
         "PHP",
         "Twig",
@@ -688,6 +718,7 @@ export const Bio = {
       image:
         "https://raw.githubusercontent.com/JamesTCarpenter/Images/main/pbi.png",
       tags: [
+        "UI Design",
         "Wordpress",
         "PHP",
         "Twig",
@@ -711,6 +742,7 @@ export const Bio = {
       image:
         "https://raw.githubusercontent.com/JamesTCarpenter/Images/main/lincolnsinn.png",
       tags: [
+        "UI Design",
         "Wordpress",
         "PHP",
         "Twig",
@@ -733,6 +765,7 @@ export const Bio = {
       image:
         "https://raw.githubusercontent.com/JamesTCarpenter/Images/main/internationalalert.png",
       tags: [
+        "UI Design",
         "Wordpress",
         "PHP",
         "SCSS",
@@ -755,6 +788,7 @@ export const Bio = {
       image:
         "https://raw.githubusercontent.com/JamesTCarpenter/Images/main/thecharterhouse.png",
       tags: [
+        "UI Design",
         "Wordpress",
         "PHP",
         "SCSS",
@@ -767,13 +801,14 @@ export const Bio = {
     },
     {
       id: 19,
-      title: "Clerkenwell Green",
+      title: "Events by Benugo",
       date: "December 2023 - December 2024",
       description:
-        "Clerkenwell Green is a event hospitality client who's site I work on regularly. I have implemented new modules for them as well as improved upon current modules based on the clients needs and wants. I have also done regular maintenance tasks for them.",
+        "Events by Benugo (formerly Clerkenwell Green) is an events hospitality client whose site I worked on regularly. I designed and implemented new modules, improved existing ones based on the client's needs, and carried out regular maintenance.",
       image:
-        "https://raw.githubusercontent.com/JamesTCarpenter/Images/main/clerkenwellgreen.png",
+        eventsByBenugoImg,
       tags: [
+        "UI Design",
         "Wordpress",
         "PHP",
         "Twig",
@@ -784,7 +819,7 @@ export const Bio = {
         "SEO",
       ],
       category: "hospitality",
-      github: "https://www.clerkenwellgreen.com/",
+      github: "https://eventsbybenugo.com/#food",
     },
     {
       id: 20,
@@ -793,8 +828,9 @@ export const Bio = {
       description:
         "For Benugo, the chain of cafes and restaurants, I have worked on adding new modules to the site, implementing small and large changes that the client has asked for on existing templates, and done monthly plugin checks as well as SEO analysis.",
       image:
-        "https://raw.githubusercontent.com/JamesTCarpenter/Images/main/benugo.png",
+        benugoImg,
       tags: [
+        "UI Design",
         "Wordpress",
         "PHP",
         "Twig",
@@ -818,6 +854,7 @@ export const Bio = {
       image:
         "https://raw.githubusercontent.com/JamesTCarpenter/Images/main/tfsl.png",
       tags: [
+        "UI Design",
         "Wordpress",
         "PHP",
         "Twig",
@@ -841,6 +878,7 @@ export const Bio = {
       image:
         "https://raw.githubusercontent.com/JamesTCarpenter/Images/main/thorogood.png",
       tags: [
+        "UI Design",
         "Wordpress",
         "PHP",
         "Twig",
@@ -862,6 +900,7 @@ export const Bio = {
       image:
         "https://raw.githubusercontent.com/JamesTCarpenter/Images/main/DotDotDot.png",
       tags: [
+        "UI Design",
         "Wordpress",
         "PHP",
         "Twig",
@@ -880,17 +919,19 @@ export const Bio = {
       title: "Warmup Plc",
       date: "July 2021 - December 2023",
       description:
-        "Completely reworked the Warmup website from the floor up. Reduced the large number of plugins, implemented ACF and PHP templates, and did a complete redesign of pages, menus and imagery. I also built a bespoke cost calculator using React.",
+        "Completely reworked the Warmup website from the floor up. Reduced the large number of plugins, implemented ACF and PHP templates, and did a complete redesign of pages, menus and imagery. I also built a bespoke cost calculator using React and created pages in Elementor, working closely with stakeholders across the business.",
       image:
-        "https://raw.githubusercontent.com/JamesTCarpenter/Images/main/WARMUP-Plc-%E2%80%94-Underfloor-Heating-Official-UK-Website.png",
+        warmupImg,
       tags: [
+        "UI Design",
         "Wordpress",
         "PHP",
+        "Elementor",
         "HTML",
         "CSS",
         "SEO",
       ],
-      category: "other",
+      category: ["featured", "other"],
       github: "https://www.warmup.co.uk",
     },
     {
@@ -902,13 +943,14 @@ export const Bio = {
       image:
         "https://raw.githubusercontent.com/JamesTCarpenter/Images/refs/heads/main/mywebsitefinal.png",
       tags: [
+        "UI Design",
         "React Js",
         "JavaScript",
         "Node Js",
         "Netflify",
 
       ],
-      category: ["featured", "other"],
+      category: "other",
       github: "https://www.jamestcarpenter.com",
     },
 

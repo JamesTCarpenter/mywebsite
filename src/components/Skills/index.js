@@ -1,148 +1,82 @@
-import React from 'react'
-import styled from 'styled-components'
-import { skills } from '../../data/constants'
+import React from 'react';
+import styled from 'styled-components';
+import { skills } from '../../data/constants';
+import { Section, Inner, SectionHeader, Reveal } from '../ui/Section';
 
-const Container = styled.div`
-display: flex;
-flex-direction: column;
-justify-content: center;
-position: relative;
-z-index: 1;
-align-items: center;
-`
-
-const Wrapper = styled.div`
-position: relative;
-display: flex;
-justify-content: space-between;
-align-items: center;
-flex-direction: column;
-width: 100%;
-max-width: 1100px;
-gap: 12px;
-@media (max-width: 960px) {
-    flex-direction: column;
-}
-`
-
-export const Title = styled.div`
-font-size: 42px;
-text-align: center;
-font-weight: 600;
-margin-top: 20px;
-  color: ${({ theme }) => theme.white};
-  @media (max-width: 768px) {
-margin-top: 12px;
-      font-size: 32px;
-  }
+const Grid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid ${({ theme }) => theme.border};
+  @media (max-width: 960px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 520px) { grid-template-columns: 1fr; }
 `;
 
-export const Desc = styled.div`
-    font-size: 18px;
-    text-align: center;
-    max-width: 600px;
-    color: ${({ theme }) => theme.white};
-    @media (max-width: 768px) {
-        font-size: 16px;
-    }
+const Col = styled.div`
+  padding: 28px 24px 28px 0;
+  border-bottom: 1px solid ${({ theme }) => theme.border};
+  @media (max-width: 520px) { padding-right: 0; }
 `;
 
-const SkillsContainer = styled.div`
-  width: 100%;
+const ColTitle = styled.h3`
+  font-family: ${({ theme }) => theme.fontMono};
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: ${({ theme }) => theme.subtle};
+  margin-bottom: 16px;
+`;
+
+const Items = styled.ul`
+  list-style: none;
   display: flex;
-  flex-wrap: wrap;
-  margin-top: 30px;
-  gap: 30px;
-  justify-content: center;
-`
-
-const Skill = styled.div`
-  width: 100%;
-  max-width: 500px;
-  background: ${({ theme }) => theme.black};
-  border-radius: 16px;
-  padding: 18px 36px;
-  @media (max-width: 768px) {
-    max-width: 400px;
-    padding: 10px 36px;
-  }
-  @media (max-width: 500px) {
-    max-width: 330px;
-    padding: 10px 36px;
-  }
-
-
-`
-
-const SkillTitle = styled.h2`
-  font-size: 28px;
-  font-weight: 600;
-  color: ${({ theme }) => theme.white};
-  margin-bottom: 20px;
-  text-align: center;
-`
-
-const SkillList = styled.div`
-  display: flex;
-  justify-content: center; 
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 20px;
-`
-
-const SkillItem = styled.div`
-  font-size: 16px;
-  font-weight: 400;
-  color: ${({ theme }) => theme.white};
-  border: 2px solid ${({ theme }) => theme.green};
-  border-radius: 12px;
-  padding: 12px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
   gap: 8px;
-  @media (max-width: 768px) {
-    font-size: 14px;
-    padding: 8px 12px;
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
   }
-  @media (max-width: 500px) {
-    font-size: 14px;
-    padding: 6px 12px;
+  img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    filter: grayscale(1);
+    opacity: 0.7;
+    transition: filter 0.2s ease, opacity 0.2s ease;
   }
-`
+  li:hover img { filter: none; opacity: 1; }
+`;
 
-const SkillImage = styled.img`
-  width: 24px;
-  height: 24px;
-`
-
-
-const Skills = () => {
-  return (
-    <Container id="skills">
-      <Wrapper>
-        <Title>Skills</Title>
-        <Desc>Here are some of my skills which I have been working on for the past 5 years.
-        </Desc>
-        <SkillsContainer>
-          {skills.map((skill) => (
-            <Skill>
-              <SkillTitle>{skill.title}</SkillTitle>
-              <SkillList>
-                {skill.skills.map((item) => (
-                  <SkillItem>
-                    <SkillImage src={item.image}/>
-                    {item.name}
-                  </SkillItem>
+const Skills = () => (
+  <Section id="skills">
+    <Inner>
+      <SectionHeader
+        index="04"
+        label="Toolkit"
+        title="Skills & tools"
+        desc="The languages, frameworks and design tools I reach for day to day, across product engineering, CMS builds and interface design."
+      />
+      <Reveal>
+        <Grid>
+          {skills.map((group) => (
+            <Col key={group.title}>
+              <ColTitle>{group.title}</ColTitle>
+              <Items>
+                {group.skills.map((s) => (
+                  <li key={s.name}>
+                    {s.image && <img src={s.image} alt="" loading="lazy" />}
+                    {s.name}
+                  </li>
                 ))}
-              </SkillList>
-            </Skill>
+              </Items>
+            </Col>
           ))}
+        </Grid>
+      </Reveal>
+    </Inner>
+  </Section>
+);
 
-        </SkillsContainer>
-      </Wrapper>
-    </Container>
-  )
-}
-
-export default Skills
+export default Skills;
