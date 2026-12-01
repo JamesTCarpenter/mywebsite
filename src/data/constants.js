@@ -162,8 +162,8 @@ export const Bio = {
             "https://cdn.worldvectorlogo.com/logos/sourcetree-1.svg",
         },
         {
-          name: "Framer",
-          image: "https://cdn.simpleicons.org/framer",
+          name: "Webflow",
+          image: "https://cdn.simpleicons.org/webflow",
         },
         {
           name: "Elementor",
@@ -276,7 +276,7 @@ export const Bio = {
       role: "Senior Front End Developer",
       company: "Gameplan HR",
       date: "January 2025 - October 2026",
-      desc: "Built a modern HR platform from the ground up, leading front-end development and UI design, managing a small team, and creating intuitive user experiences in Figma and React. Also designed and built the Gameplan marketing site in Framer. The role was client-facing, from pitching to clients to gathering feedback, and helped grow the platform to over 1,500 paying employees through continuous product development and innovation.",
+      desc: "Built a modern HR platform from the ground up, leading front-end development and UI design, managing a small team, and creating intuitive user experiences in Figma and React. Also designed and built the Gameplan marketing site in Webflow. The role was client-facing, from pitching to clients to gathering feedback, and helped grow the platform to over 1,500 paying employees through continuous product development and innovation.",
       skills: [
         "React JS",
         "JavaScript",
@@ -288,7 +288,7 @@ export const Bio = {
         "Client Pitching",
         "Web Analytics",
         "Marketing",
-        "Framer",
+        "Webflow",
       ],
     },
     {
@@ -378,7 +378,7 @@ export const Bio = {
       title: "Gameplan HR App",
       date: "January 2025 - October 2026",
       description:
-        "Created a HR platform on web and mobile for the startup HR company Gameplan. I helped build it from the ground up, leading the UI design in Figma alongside the front-end build and team management, growing it to over 1,000 users. I also designed and built the marketing site in Framer, and worked directly with clients throughout.",
+        "Created a HR platform on web and mobile for the startup HR company Gameplan. I helped build it from the ground up, leading the UI design in Figma alongside the front-end build and team management, growing it to over 1,000 users. I also designed and built the marketing site in Webflow, and worked directly with clients throughout.",
       image:
         gameplanImg,
       tags: [
@@ -387,7 +387,7 @@ export const Bio = {
         "JavaScript",
         "HTML",
         "React Native",
-        "Framer",
+        "Webflow",
         "CSS",
         "SEO",
         "Management",

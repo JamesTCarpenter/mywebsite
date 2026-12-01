@@ -82,7 +82,7 @@ const Experience = () => (
         index="03"
         label="Experience"
         title="Where I've worked"
-        desc="From enterprise Salesforce work to leading front-end on a growing HR platform, with a computer science degree completed alongside full-time work."
+        desc="From enterprise Salesforce work to leading front-end and UI on a growing HR platform, with a computer science degree completed alongside full-time work."
       />
       <List>
         {experiences.map((e) => (

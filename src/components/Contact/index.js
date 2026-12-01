@@ -130,7 +130,7 @@ const Contact = () => {
             <Eyebrow>06 — Contact</Eyebrow>
             <BigTitle>Let's build something <em>good.</em></BigTitle>
             <Lede>
-              I'm currently open to senior front-end and UI engineering roles. The quickest way to reach me is
+              I'm currently open to senior developer and UI roles. The quickest way to reach me is
               the form or LinkedIn. I usually reply within a day.
             </Lede>
             <Links>
@@ -146,7 +146,7 @@ const Contact = () => {
                 <Field>Name<input name="from_name" placeholder="Jane Smith" autoComplete="name" required /></Field>
                 <Field>Email<input name="from_email" type="email" placeholder="jane@company.com" autoComplete="email" required /></Field>
               </Row>
-              <Field>Subject<input name="subject" placeholder="Senior front-end role at…" /></Field>
+              <Field>Subject<input name="subject" placeholder="Senior developer role at…" /></Field>
               <Field>Message<textarea name="message" rows="6" placeholder="Tell me a little about the role or project." required /></Field>
               <Submit type="submit" disabled={status === 'sending'}>
                 {status === 'sending' ? 'Sending…' : 'Send message'}

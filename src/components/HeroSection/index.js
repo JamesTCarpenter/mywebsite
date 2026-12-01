@@ -176,20 +176,21 @@ const HeroSection = () => {
         <Grid>
           <div>
             <Reveal>
-              <Status>Open to senior front-end &amp; UI roles</Status>
+              <Status>Open to senior developer &amp; UI roles</Status>
             </Reveal>
             <Reveal delay={80}>
               <Headline>
-                Senior front-end engineer <em>&amp;</em> UI designer, building calm, considered interfaces.
+                Senior developer <em>&amp;</em> UI designer, building calm, considered products.
               </Headline>
             </Reveal>
             <Reveal delay={160}>
               <Lede>
-                I'm {Bio.name}, a front-end engineer and UI designer with {years}+ years' experience.
-                I've had a hand in the design of every platform I've built. Most recently I led front-end
-                and UI at Gameplan HR, designing in Figma, building in React and React Native, and managing
-                a small team. Before that I built for 20+ agency clients in charity and hospitality, and
-                40+ country sites for a global brand.
+                I'm {Bio.name}, a developer and UI designer with {years}+ years' experience. I work
+                across the stack, from React and TypeScript to PHP, Node.js and AWS, with front-end and
+                design as my strongest suits. I've had a hand in the design of every platform I've built.
+                Most recently I led front-end and UI at Gameplan HR, designing in Figma, building in React
+                and React Native, and managing a small team. Before that I built for 20+ agency clients in
+                charity and hospitality, and 40+ country sites for a global brand.
               </Lede>
               <Ctas>
                 <PrimaryButton href="#work">View selected work</PrimaryButton>
